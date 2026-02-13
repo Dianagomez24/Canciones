@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Canciones favoritas</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <h1>Ingresa tu canción favorita</h1>
+
+    <form action="/crear" method="POST">
+        <input
+            type="text"
+            name="nombre"
+            placeholder="Escribe tu canción..."
+            pattern="[A-Za-zÁÉÍÓÚáéíóúñÑ ]+"
+            required
+        >
+        <button type="submit">Guardar</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Canción</th>
+                <th>Editar</th>
+                <th>Eliminar</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% canciones.forEach(c => { %>
+            <tr>
+                <td><%= c.nombre %></td>
+                <td>
+                    <button
+                        class="btn-edit"
+                        onclick="abrirModal('<%= c._id %>', '<%= c.nombre %>')">
+                        Editar
+                    </button>
+                </td>
+                <td>
+                    <a href="/eliminar/<%= c._id %>">
+                        <button type="button" class="btn-delete">
+                            Eliminar
+                        </button>
+                    </a>
+                </td>
+            </tr>
+            <% }) %>
+        </tbody>
+    </table>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h3>Editar canción</h3>
+            <form id="formEditar" method="POST">
+                <input
+                    type="text"
+                    id="editNombre"
+                    name="nombre"
+                    pattern="[A-Za-zÁÉÍÓÚáéíóúñÑ ]+"
+                    required
+                >
+                <div class="buttons">
+                    <button type="submit">Guardar cambios</button>
+                    <button type="button" class="cancel" onclick="cerrarModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function abrirModal(id, nombre) {
+            document.getElementById('editNombre').value = nombre;
+            document.getElementById('formEditar').action = `/editar/${id}`;
+
+            const modal = document.getElementById('modal');
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('show'), 10);
+        }
+
+        function cerrarModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.remove('show');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+    </script>
+
+</body>
+</html>
